@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cosmetic Library — каталог косметичних засобів із пошуком та інформацією про продукти.">
+    <meta name="theme-color" content="#FBF6F1">
+    <title>Cosmetic Library</title>
+
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+    <script src="tests.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="#" aria-label="Cosmetic Library — головна">
+            <span class="logo-icon">✿</span>
+            <span>Cosmetic Library</span>
+        </a>
+
+        <button class="button button-secondary" id="themeToggle" type="button">
+            Змінити тему
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR BEAUTY SPACE</p>
+                <h1>Твоя косметична бібліотека</h1>
+                <p>Зберігай та знаходь улюблені засоби для догляду.</p>
+            </div>
+        </section>
+
+        <section class="toolbar" aria-label="Пошук косметики">
+            <label for="searchInput">Пошук засобів</label>
+            <div class="search-row">
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Введіть назву засобу..."
+                    autocomplete="off"
+                >
+                <button class="button button-primary" id="resetButton" type="button">
+                    Показати всі
+                </button>
+            </div>
+        </section>
+
+        <section class="state-controls" aria-label="Перемикання станів">
+            <h2>Стани екрана</h2>
+            <div class="button-group">
+                <button class="button button-secondary state-button" data-target="loading" type="button">Loading</button>
+                <button class="button button-secondary state-button" data-target="content" type="button">Content</button>
+                <button class="button button-secondary state-button" data-target="empty" type="button">Empty</button>
+                <button class="button button-secondary state-button" data-target="error" type="button">Error</button>
+            </div>
+        </section>
+
+        <section class="library-section" aria-labelledby="libraryTitle">
+            <div class="section-heading">
+                <h2 id="libraryTitle">Моя колекція</h2>
+                <span id="productCount" aria-live="polite"></span>
+            </div>
+
+            <div class="screen-state" data-state="loading" hidden>
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line short"></div>
+                </div>
+                <p>Завантаження косметики...</p>
+            </div>
+
+            <div class="screen-state" data-state="content" hidden>
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+
+            <div class="screen-state empty-state" data-state="empty" hidden>
+                <svg viewBox="0 0 120 120" role="img" aria-label="Порожня косметична колекція">
+                    <circle cx="60" cy="60" r="48" fill="#F8E5E2"/>
+                    <path d="M42 48h36l-4 43H46z" fill="#E8A9A1"/>
+                    <path d="M48 48v-9h24v9" fill="none" stroke="#3A2E2A" stroke-width="4"/>
+                    <path d="M54 63h12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <h3>Поки що нічого не знайдено</h3>
+                <p>Спробуй змінити пошуковий запит або повернути всі засоби.</p>
+                <button class="button button-primary" id="emptyResetButton" type="button">
+                    Показати всі засоби
+                </button>
+            </div>
+
+            <div class="screen-state error-state" data-state="error" hidden>
+                <div class="error-icon" aria-hidden="true">!</div>
+                <h3>Не вдалося завантажити дані</h3>
+                <p>Виникла помилка під час завантаження колекції.</p>
+                <p class="error-code">Код помилки: 500</p>
+                <button class="button button-primary" id="retryButton" type="button">
+                    Спробувати ще раз
+                </button>
+            </div>
+        </section>
+
+        <section class="state-controls">
+            <h2>UI Kit</h2>
+
+            <div class="ui-kit-grid">
+                <article class="kit-card">
+                    <h3>Кнопки</h3>
+                    <button class="button button-primary" type="button">Primary</button>
+                    <button class="button button-secondary" type="button">Secondary</button>
+                    <button class="button button-danger" type="button">Danger</button>
+                </article>
+
+                <article class="kit-card">
+                    <h3>Поле введення</h3>
+                    <label for="demoInput">Назва засобу</label>
+                    <input id="demoInput" type="text" placeholder="Наприклад, крем">
+                    <p class="field-hint">Введіть назву продукту.</p>
+                </article>
+
+                <article class="kit-card">
+                    <h3>Картка</h3>
+                    <p class="kit-description">Приклад компонента картки для дизайн-системи.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Cosmetic Library © 2026</p>
+    </footer>
+</body>
+</html>
